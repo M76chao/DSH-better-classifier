@@ -1,7 +1,7 @@
 /** Tree-shaped classifier projection using the native Workspace and Session row factories. */
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import type { CSSProperties, DragEvent, ReactNode } from 'react'
-import { HoverCard, HoverCardGroup, IconFolderCloseRegular, IconFolderOpenRegular, IconTriangleRightFillRegular, IconLoadingOutlineRegular as Spinner, Menu } from '@deepseek-ai/dsh-client-ui-primitives'
+import { HoverCard, HoverCardGroup, IconFolderCloseRegular, IconFolderOpenRegular, IconTriangleRightFillRegular, IconLoadingOutlineRegular as Spinner, Menu } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import type { SessionId } from '@deepseek-ai/dsh-session/types'
 import type { ClassifierState, ContainerRef, EntityRef } from '../types.ts'
 import { ancestorsOf, entityKey, reduceMutation } from '../domain/model.ts'

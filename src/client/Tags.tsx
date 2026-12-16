@@ -1,5 +1,5 @@
 /** Compact badges for tags directly assigned to the row's object. */
-import { HoverCard } from '@deepseek-ai/dsh-client-ui-primitives'
+import { HoverCard } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import { useCallback, useId } from 'react'
 import type { CSSProperties, MouseEvent } from 'react'
 import type { EntityRef, Tag } from '../types.ts'

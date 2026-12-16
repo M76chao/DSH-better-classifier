@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.3 — DSH 0.3.0-rc.2 support
+
+- Adapts the client adapter to stock DSH `0.3.0-rc.2`: `SessionStatusSnapshot` now comes from `@deepseek-ai/dsh-client-ui-session-status/client`; `contextMenu.button` takes `size: 'row'` instead of a caller `className`; the completion label uses `status.unread`; the adapter injects the `contextMenuTarget` hook the copied Workspace browser reads.
+- Imports and browser bundle externals move to the `/client` subpaths of `ui-primitives`, `ui-slots` and the other​ client-only packages, whose package roots are Host no-ops in DSH 0.3.
+- Adds a secure-context-independent UUID v4 fallback for the folder and tag editors: `crypto.randomUUID` is unavailable on plain-HTTP LAN origins.
+- Raises `engines.dsh` to `^0.3.0-rc.2`, matches peer and dev dependencies, and updates the compatibility record, README badges and CI target.
+- Verified on Windows x64 with Node 24.23.0 and stock DSH 0.3.0-rc.2: 107 of 108 tests pass (the remaining real-CLI loader test does not complete in this environment), and the installed sidebar creates folders, tags and persists them.
+
+
 ## 0.2.2 — 2026-11-22
 
 - Updates the npm README with the clearer bilingual layout and an English screenshot captured from the real plugin; the Chinese README keeps its Chinese screenshot.
