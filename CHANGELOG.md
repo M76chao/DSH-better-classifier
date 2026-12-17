@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.5 — paged session rows
+
+- Restores default pagination to the classifier tree: each folder, project and the ungrouped group shows the first 5 sessions with a "Show N more conversations" control. Only session rows are paged; folder skeletons, current/revealed sessions and near-top attention rows stay visible, and search is unaffected. This is a render-only bound — the full session set remains in the browser store, so expanding reveals rows immediately with no extra fetch.
+
 ## 0.2.4 — DSH 0.3.0-rc.2 support
 
 - Adapts the client adapter to stock DSH `0.3.0-rc.2`: `SessionStatusSnapshot` now comes from `@deepseek-ai/dsh-client-ui-session-status/client`; `contextMenu.button` takes `size: 'row'` instead of a caller `className`; the completion label uses `status.unread`; the adapter injects the `contextMenuTarget` hook the copied Workspace browser reads.

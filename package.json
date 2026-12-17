@@ -1,6 +1,6 @@
 {
   "name": "dsh-better-classifier",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "description": "Organize DSH Web projects and conversations with nested folders, colored tags, and tree-shaped search.",
   "type": "module",
   "license": "MIT",
