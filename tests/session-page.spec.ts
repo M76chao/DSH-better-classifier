@@ -28,13 +28,13 @@ const none = pageVisibility(new Map(), undefined, undefined)
 
 describe('session row paging', () => {
   it('shows only the first page of non-blank sessions and reports the remainder', () => {
-    const ids = Array.from({ length: 12 }, (_, index) => `s${index}`)
+    const ids = Array.from({ length: SESSION_PAGE_SIZE + 3 }, (_, index) => `s${index}`)
     const page = pageContainer(
       ids.map(id => 'session:' + id), treeOf(ids.map(id => ({ kind: 'session', id }))),
       sessionsOf(ids.map(id => session(id))), SESSION_PAGE_SIZE, none,
     )
     expect(page.keys).toEqual(ids.slice(0, SESSION_PAGE_SIZE).map(id => 'session:' + id))
-    expect(page.hidden).toBe(12 - SESSION_PAGE_SIZE)
+    expect(page.hidden).toBe(3)
   })
 
   it('raises the bound with the watermark and reveals everything when fully raised', () => {
@@ -47,9 +47,8 @@ describe('session row paging', () => {
 
   it('keeps folders and projects in place and never counts them against the page', () => {
     const refs: EntityRef[] = [
-      { kind: 'folder', id: 'f' }, { kind: 'session', id: 's0' }, { kind: 'session', id: 's1' },
-      { kind: 'session', id: 's2' }, { kind: 'session', id: 's3' }, { kind: 'session', id: 's4' },
-      { kind: 'session', id: 's5' }, { kind: 'session', id: 's6' },
+      { kind: 'folder', id: 'f' },
+      ...Array.from({ length: SESSION_PAGE_SIZE + 2 }, (_, index) => ({ kind: 'session' as const, id: `s${index}` })),
     ]
     const ids = refs.filter(ref => ref.kind === 'session').map(ref => ref.id)
     const page = pageContainer(refs.map(ref => ref.kind + ':' + ref.id), treeOf(refs), sessionsOf(ids.map(id => session(id))), SESSION_PAGE_SIZE, none)
@@ -59,8 +58,8 @@ describe('session row paging', () => {
   })
 
   it('never pages out blank sessions and does not count them', () => {
-    const refs: EntityRef[] = [{ kind: 'session', id: 'blank' }, ...Array.from({ length: 8 }, (_, index) => ({ kind: 'session' as const, id: `s${index}` }))]
-    const rows = sessionsOf([session('blank', { blank: true }), ...Array.from({ length: 8 }, (_, index) => session(`s${index}`))])
+    const refs: EntityRef[] = [{ kind: 'session', id: 'blank' }, ...Array.from({ length: SESSION_PAGE_SIZE + 3 }, (_, index) => ({ kind: 'session' as const, id: `s${index}` }))]
+    const rows = sessionsOf([session('blank', { blank: true }), ...Array.from({ length: SESSION_PAGE_SIZE + 3 }, (_, index) => session(`s${index}`))])
     const page = pageContainer(refs.map(ref => ref.kind + ':' + ref.id), treeOf(refs), rows, SESSION_PAGE_SIZE, none)
     expect(page.keys[0]).toBe('session:blank')
     expect(page.keys.filter(key => key.startsWith('session:') && key !== 'session:blank')).toHaveLength(SESSION_PAGE_SIZE)
@@ -68,15 +67,16 @@ describe('session row paging', () => {
   })
 
   it('keeps the current and revealed sessions visible regardless of their position', () => {
-    const ids = Array.from({ length: 20 }, (_, index) => `s${index}`)
+    const ids = Array.from({ length: SESSION_PAGE_SIZE * 2 }, (_, index) => `s${index}`)
     const rows = sessionsOf(ids.map(id => session(id)))
     const tree = treeOf(ids.map(id => ({ kind: 'session', id })))
     const keys = ids.map(id => 'session:' + id)
-    const visibility = pageVisibility(rows, 's18', 's19')
+    const current = ids[ids.length - 2]!, revealed = ids[ids.length - 1]!
+    const visibility = pageVisibility(rows, current, revealed)
     const page = pageContainer(keys, tree, rows, SESSION_PAGE_SIZE, visibility)
-    expect(page.keys).toContain('session:s18')
-    expect(page.keys).toContain('session:s19')
-    expect(page.hidden).toBe(20 - SESSION_PAGE_SIZE - 2)
+    expect(page.keys).toContain('session:' + current)
+    expect(page.keys).toContain('session:' + revealed)
+    expect(page.hidden).toBe(SESSION_PAGE_SIZE - 2)
   })
 
   it('lifts attention rows inside the prefix but lets old unread rows page out', () => {

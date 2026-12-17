@@ -22,12 +22,12 @@
 
 ## Quick start
 
-**Requires stock DSH `0.3.0-rc.2` and Node.js `>=24.9.0`.** Version `0.2.5` has been validated on Windows x64. Other DSH versions and platforms have not been verified. See the [validation record](https://github.com/MakerFlyFly/DSH-better-classifier/blob/main/docs/validation.md).
+**Requires stock DSH `0.3.0-rc.2` and Node.js `>=24.9.0`.** Version `0.2.6` has been validated on Windows x64. Other DSH versions and platforms have not been verified. See the [validation record](https://github.com/MakerFlyFly/DSH-better-classifier/blob/main/docs/validation.md).
 
 Check your host version with `dsh --version`, then install:
 
 ```sh
-dsh plugin --profile web add dsh-better-classifier@0.2.5
+dsh plugin --profile web add dsh-better-classifier@0.2.6
 ```
 
 **Restart DSH and refresh its browser tab.** If DSH is not running, start the Web interface with `dsh web --no-open`. The install command targets the `web` profile; replace that name if you use a different profile.
@@ -100,7 +100,7 @@ The Git repository contains source code. Follow the development build below befo
 <details>
 <summary><strong>Upgrade from the patched 0.1.x releases</strong></summary>
 
-Back up your data, then install `0.2.5` into stock DSH `0.3.0-rc.2`, using the same DSH data directory and profile. Version `0.1.x` required a custom host patch; `0.2.x` does not. Do not reverse-apply an old patch over a source checkout containing unrelated edits.
+Back up your data, then install `0.2.6` into stock DSH `0.3.0-rc.2`, using the same DSH data directory and profile. Version `0.1.x` required a custom host patch; `0.2.x` does not. Do not reverse-apply an old patch over a source checkout containing unrelated edits.
 
 Versions `0.1.x` and `0.2.x` use the same version-1 `better_classifier` storage format. Folders, tags, placements, ordering, and revisions need no migration. The browser expansion key is unchanged; old tag-visibility and standalone-filter preferences remain ignored.
 

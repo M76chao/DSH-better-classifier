@@ -3,7 +3,7 @@ import type { ClassifierTree } from '../domain/tree.ts'
 import type { SessionNode } from './compat/tree.ts'
 
 /** Non-blank session rows shown in a container before "show more". */
-export const SESSION_PAGE_SIZE = 5
+export const SESSION_PAGE_SIZE = 10
 /** Attention-bearing rows only raise the watermark inside this prefix; older ones stay paged. */
 export const SESSION_PAGE_AUTO_MAX = 50
 

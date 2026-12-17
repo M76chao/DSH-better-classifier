@@ -49,7 +49,7 @@ function renderTree(ids: string[], currentId?: string) {
 
 describe('classifier tree session paging', () => {
   it('renders only the first page of ungrouped sessions with a show-more control', () => {
-    const ids = Array.from({ length: 12 }, (_, index) => `s${index}`)
+    const ids = Array.from({ length: SESSION_PAGE_SIZE + 2 }, (_, index) => String(index).padStart(2, '0'))
     renderTree(ids)
     const tree = screen.getByRole('tree')
     expect(within(tree).getAllByRole('treeitem')).toHaveLength(SESSION_PAGE_SIZE)
@@ -57,7 +57,7 @@ describe('classifier tree session paging', () => {
   })
 
   it('reveals the next page on click and keeps the count accurate', () => {
-    const ids = Array.from({ length: 12 }, (_, index) => `s${index}`)
+    const ids = Array.from({ length: SESSION_PAGE_SIZE * 2 + 2 }, (_, index) => String(index).padStart(2, '0'))
     renderTree(ids)
     const tree = screen.getByRole('tree')
     fireEvent.click(within(tree).getByRole('button', { name: /显示更多/ }))
@@ -69,7 +69,7 @@ describe('classifier tree session paging', () => {
   })
 
   it('always keeps the current session visible even past the first page', () => {
-    const ids = Array.from({ length: 12 }, (_, index) => 'session-' + String(index).padStart(2, '0'))
+    const ids = Array.from({ length: SESSION_PAGE_SIZE * 2 }, (_, index) => 'session-' + String(index).padStart(2, '0'))
     renderTree(ids, ids[11])
     const tree = screen.getByRole('tree')
     // Zero-padded ids sort in creation order, so the current row is genuinely past page one.
