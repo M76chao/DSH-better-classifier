@@ -27,7 +27,7 @@ function FittedTags(props: ClassifierSharedProps & { tags: Tag[]; open: () => vo
   // Text changes can redistribute individual widths without changing the group's total width.
   const signature = JSON.stringify(tags.map(tag => [tag.id, tag.name]))
   const ref = useCallback((element: HTMLSpanElement | null) => { measureTags(key, element) }, [key, measureTags, signature])
-  const count = Math.min(tags.length, layout?.count ?? 0)
+  const count = Math.min(tags.length, Math.max(1, layout?.count ?? 1))
   const counters = Array.from({ length: String(tags.length).length }, (_, index) => 10 ** index)
   const activate = (event: MouseEvent<HTMLButtonElement>): void => { event.stopPropagation(); open() }
   return <span ref={ref} className={css.badges} style={{ '--classifier-tag-minimum': layout ? `${layout.minimum}px` : undefined } as CSSProperties}>

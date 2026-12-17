@@ -23,12 +23,12 @@
 
 ## 快速安装
 
-**要求原版 DSH `0.3.0-rc.2` 和 Node.js `>=24.9.0`。** 插件 `0.2.3` 已在 Windows x64 验证，其他 DSH 版本和平台尚未验证。详见[验证记录](https://github.com/MakerFlyFly/DSH-better-classifier/blob/main/docs/validation.md)。
+**要求原版 DSH `0.3.0-rc.2` 和 Node.js `>=24.9.0`。** 插件 `0.2.4` 已在 Windows x64 验证，其他 DSH 版本和平台尚未验证。详见[验证记录](https://github.com/MakerFlyFly/DSH-better-classifier/blob/main/docs/validation.md)。
 
 先用 `dsh --version` 确认宿主版本，再安装：
 
 ```powershell
-dsh plugin --profile web add dsh-better-classifier@0.2.3
+dsh plugin --profile web add dsh-better-classifier@0.2.4
 ```
 
 **安装后重启 DSH，并刷新浏览器页面。** 如果 DSH 尚未运行，可用 `dsh web --no-open` 启动 Web 界面。安装命令使用 `web` profile；使用其他 profile 时，请替换对应名称。
@@ -101,7 +101,7 @@ Git 仓库提供源码，从本地源码安装前需完成下方开发构建。�
 <details>
 <summary><strong>从依赖补丁的 0.1.x 升级</strong></summary>
 
-先备份数据，再使用相同的 DSH 数据目录和 profile，将 `0.2.3` 安装到原版 DSH `0.3.0-rc.2`。`0.1.x` 依赖自定义宿主补丁，`0.2.x` 已无需该补丁。不要在包含其他改动的源码工作区盲目反向应用旧补丁。
+先备份数据，再使用相同的 DSH 数据目录和 profile，将 `0.2.4` 安装到原版 DSH `0.3.0-rc.2`。`0.1.x` 依赖自定义宿主补丁，`0.2.x` 已无需该补丁。不要在包含其他改动的源码工作区盲目反向应用旧补丁。
 
 `0.1.x` 与 `0.2.x` 沿用 `better_classifier` 第 1 版存储格式，文件夹、标签、归属、顺序和修订号无需迁移。浏览器展开偏好的键保持不变；旧的标签隐藏和独立筛选偏好继续忽略。
 
